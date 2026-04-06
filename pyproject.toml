@@ -5,10 +5,18 @@ build-backend = "hatchling.build"
 [project]
 name = "epsin"
 version = "0.1.0"
-description = "AI newsletter/blog scraper CLI"
-requires-python = ">=3.11"
+description = "AI newsletter/blog scraper CLI — source-specific extractors with RSS + trafilatura fallback"
+requires-python = ">=3.12"
+authors = [{name = "Terry Li", email = "terry@terryli.hm"}]
+license = "MIT"
+keywords = ["ai", "newsletter", "scraper", "rss", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+]
 dependencies = [
-    "click",
+    "cyclopts>=4.0",
+    "porin>=0.3",
     "feedparser",
     "trafilatura",
     "httpx",
@@ -16,8 +24,11 @@ dependencies = [
     "pyyaml",
 ]
 
+[project.urls]
+Repository = "https://github.com/terry-li-hm/epsin"
+
 [project.scripts]
-epsin = "epsin.cli:main"
+epsin = "epsin.cli:app"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/epsin"]

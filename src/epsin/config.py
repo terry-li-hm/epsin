@@ -57,6 +57,7 @@ def _parse_sources(data: dict[str, Any]) -> list[Source]:
                     url=str(url),
                     rss=entry.get("rss"),
                     tags=list(entry.get("tags", [])),
+                    extractor=entry.get("extractor"),
                 ))
     return sources
 

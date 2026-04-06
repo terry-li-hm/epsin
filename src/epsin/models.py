@@ -13,6 +13,7 @@ class Source:
     url: str
     rss: str | None = None
     tags: list[str] = field(default_factory=list)
+    extractor: str | None = None
 
 
 @dataclass(slots=True)

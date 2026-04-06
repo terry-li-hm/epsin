@@ -28,17 +28,14 @@ sources:
     tags: [ai]
 
   - name: 量子位
-    rss: http://localhost:8001/feed/3236757533.xml?k=${WECHAT2RSS_TOKEN}
     url: https://www.qbitai.com/
     tags: [ai]
 
   - name: 新智元
-    rss: http://localhost:8001/feed/3271041950.xml?k=${WECHAT2RSS_TOKEN}
     url: https://www.xinzhiyuan.com/
     tags: [ai]
 
   - name: 机器之心
-    rss: http://localhost:8001/feed/3073282833.xml?k=${WECHAT2RSS_TOKEN}
     url: https://www.jiqizhixin.com/
     tags: [ai]
 
