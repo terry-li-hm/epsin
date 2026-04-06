@@ -24,6 +24,11 @@ dependencies = [
     "pyyaml",
 ]
 
+[project.optional-dependencies]
+stealth = ["nodriver"]
+firecrawl = ["firecrawl-py"]
+all = ["nodriver", "firecrawl-py"]
+
 [project.urls]
 Repository = "https://github.com/terry-li-hm/epsin"
 
