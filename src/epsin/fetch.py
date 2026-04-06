@@ -254,15 +254,18 @@ def _extract_single_page(html: str, url: str) -> dict[str, str]:
 
     Uses trafilatura for main-content extraction, with BeautifulSoup as a
     fallback for title and date.
+
+    trafilatura's ``bare_extraction`` returns a ``Document`` object with
+    attributes (not dict keys).
     """
     result: dict[str, str] = {"title": "", "date": "", "content_md": ""}
 
     # trafilatura for content + metadata
     doc = trafilatura.bare_extraction(html, url=url, include_formatting=True)
     if doc:
-        result["title"] = (doc.get("title") or "").strip()
-        result["date"] = (doc.get("date") or "").strip()[:10]
-        result["content_md"] = (doc.get("text") or "").strip()
+        result["title"] = (doc.title or "").strip()
+        result["date"] = (doc.date or "").strip()[:10]
+        result["content_md"] = (doc.text or "").strip()
 
     # Fallback: BeautifulSoup for title if trafilatura missed it
     if not result["title"]:
@@ -369,8 +372,8 @@ def _enrich_with_content(items: list[Item]) -> list[Item]:
         if not html:
             continue
         doc = trafilatura.bare_extraction(html, url=item.url, include_formatting=True)
-        if doc and doc.get("text"):
-            item.content_md = doc["text"].strip()
+        if doc and doc.text:
+            item.content_md = doc.text.strip()
     return items
 
 
