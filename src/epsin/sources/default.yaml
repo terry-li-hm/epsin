@@ -1,0 +1,111 @@
+sources:
+  - name: Anthropic Blog
+    url: https://www.anthropic.com/news
+    tags: [ai]
+
+  - name: OpenAI Blog
+    rss: https://openai.com/news/rss.xml
+    url: https://openai.com/news/
+    tags: [ai]
+
+  - name: OpenAI Developer Blog
+    url: https://developers.openai.com/blog
+    tags: [ai]
+
+  - name: Google DeepMind Blog
+    rss: https://deepmind.google/discover/blog/rss.xml
+    url: https://deepmind.google/discover/blog/
+    tags: [ai]
+
+  - name: Hacker News Front Page
+    rss: https://hnrss.org/frontpage
+    url: https://news.ycombinator.com/
+    tags: [ai, tech]
+
+  - name: InfoQ 中文 AI&大模型
+    rss: https://rsshub.rssforever.com/infoq/topic/AI
+    url: https://www.infoq.cn/topic/AI
+    tags: [ai]
+
+  - name: 量子位
+    rss: http://localhost:8001/feed/3236757533.xml?k=${WECHAT2RSS_TOKEN}
+    url: https://www.qbitai.com/
+    tags: [ai]
+
+  - name: 新智元
+    rss: http://localhost:8001/feed/3271041950.xml?k=${WECHAT2RSS_TOKEN}
+    url: https://www.xinzhiyuan.com/
+    tags: [ai]
+
+  - name: 机器之心
+    rss: http://localhost:8001/feed/3073282833.xml?k=${WECHAT2RSS_TOKEN}
+    url: https://www.jiqizhixin.com/
+    tags: [ai]
+
+  - name: Simon Willison
+    rss: https://simonwillison.net/atom/everything/
+    url: https://simonwillison.net/
+    tags: [ai]
+
+  - name: MIT Technology Review AI
+    rss: https://www.technologyreview.com/feed/
+    url: https://www.technologyview.com/topic/artificial-intelligence/
+    tags: [ai, tech]
+
+  - name: Latent Space
+    rss: https://www.latent.space/feed
+    url: https://www.latent.space/
+    tags: [ai]
+
+  - name: AI Snake Oil
+    rss: https://aisnakeoil.substack.com/feed
+    url: https://aisnakeoil.substack.com/
+    tags: [ai]
+
+  - name: The Gradient
+    rss: https://thegradient.pub/rss/
+    url: https://thegradient.pub/
+    tags: [ai]
+
+  - name: The Batch
+    url: https://www.deeplearning.ai/the-batch/
+    tags: [ai]
+
+  - name: Import AI
+    rss: https://jack-clark.net/feed/
+    url: https://jack-clark.net/
+    tags: [ai]
+
+  - name: Interconnects
+    rss: https://www.interconnects.ai/feed
+    url: https://www.interconnects.ai/
+    tags: [ai]
+
+  - name: Ahead of AI
+    rss: https://magazine.sebastianraschka.com/feed
+    url: https://magazine.sebastianraschka.com/
+    tags: [ai]
+
+  - name: Hugging Face Blog
+    rss: https://huggingface.co/blog/feed.xml
+    url: https://huggingface.co/blog
+    tags: [ai]
+
+  - name: Cloudflare Blog
+    rss: https://blog.cloudflare.com/rss/
+    url: https://blog.cloudflare.com/
+    tags: [ai, infra]
+
+  - name: The New Stack (AI)
+    rss: https://thenewstack.io/category/ai/feed/
+    url: https://thenewstack.io/ai/
+    tags: [ai, infra]
+
+  - name: Block Goose Blog
+    rss: https://block.github.io/goose/blog/rss.xml
+    url: https://block.github.io/goose/blog/
+    tags: [ai]
+
+  - name: Milvus Blog (Zilliz Engineering)
+    url: https://milvus.io/blog
+    tags: [ai, infra]

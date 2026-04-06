@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "epsin"
+version = "0.1.0"
+description = "AI newsletter/blog scraper CLI"
+requires-python = ">=3.11"
+dependencies = [
+    "click",
+    "feedparser",
+    "trafilatura",
+    "httpx",
+    "beautifulsoup4",
+    "pyyaml",
+]
+
+[project.scripts]
+epsin = "epsin.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/epsin"]
