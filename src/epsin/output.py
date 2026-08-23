@@ -1,63 +1,50 @@
-"""Output formatters for epsin CLI."""
-
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
 
 from epsin.models import Item
 
 
-def format_jsonl(items: list[Item]) -> str:
-    """Return *items* as one JSON object per line.
-
-    Each line is a self-contained JSON object with keys matching the Item
-    dataclass fields.  ``None`` values are omitted for cleaner output.
-    """
-    lines: list[str] = []
+def format_jsonlines(items: list[Item], full: bool = False) -> None:
     for item in items:
-        obj = asdict(item)
-        # Drop keys with None values for cleaner JSONL
-        obj = {k: v for k, v in obj.items() if v is not None}
-        lines.append(json.dumps(obj, ensure_ascii=False))
-    return "\n".join(lines)
+        line = json.dumps(item.to_dict(full=full), ensure_ascii=False)
+        print(line)
 
 
-def format_table(items: list[Item]) -> str:
-    """Return *items* as a human-readable plain-text table.
-
-    Columns: SOURCE, DATE, TITLE, URL.  Column widths are auto-sized to
-    fit the widest value (capped so they don't blow up the terminal).
-    """
+def format_table(items: list[Item]) -> None:
     if not items:
-        return ""
+        print("No items found.")
+        return
 
-    rows: list[tuple[str, str, str, str]] = [
-        (item.source, item.date, item.title, item.url) for item in items
-    ]
+    source_w = max(len("Source"), *(len(it.source) for it in items))
+    title_w = max(len("Title"), *(len(it.title) for it in items))
+    date_w = len("Date")
 
-    headers = ("SOURCE", "DATE", "TITLE", "URL")
-    all_rows = [headers] + rows
+    header = f"{'Source':<{source_w}}  {'Title':<{title_w}}  {'Date':<{date_w}}  Tags"
+    print(header)
+    print("-" * len(header))
 
-    # Calculate column widths
-    widths = [max(len(str(row[i])) for row in all_rows) for i in range(4)]
+    for item in items:
+        date_str = item.date.strftime("%Y-%m-%d") if item.date else "-"
+        tags_str = ",".join(item.tags)
+        print(
+            f"{item.source:<{source_w}}  {item.title[:title_w]:<{title_w}}  {date_str:<{date_w}}  {tags_str}"
+        )
 
-    # Cap widths to reasonable maxima
-    caps = (20, 12, 60, 80)
-    widths = [min(w, c) for w, c in zip(widths, caps)]
 
-    def fmt_row(row: tuple[str, ...]) -> str:
-        parts: list[str] = []
-        for i in range(4):
-            val = str(row[i]) if i < len(row) else ""
-            w = widths[i]
-            if len(val) > w:
-                val = val[: w - 1] + "…"
-            parts.append(val.ljust(w))
-        return "  ".join(parts)
+def format_sources_table(sources) -> None:
+    if not sources:
+        print("No sources configured.")
+        return
 
-    header_line = fmt_row(headers)
-    sep_line = "  ".join("─" * w for w in widths)
-    data_lines = [fmt_row(r) for r in rows]
+    name_w = max(len("Name"), *(len(s.name) for s in sources))
+    rss_w = len("RSS")
 
-    return "\n".join([header_line, sep_line, *data_lines])
+    header = f"{'Name':<{name_w}}  {'RSS':<{rss_w}}  Tags"
+    print(header)
+    print("-" * len(header))
+
+    for s in sources:
+        rss_str = "yes" if s.rss else "no"
+        tags_str = ",".join(s.tags)
+        print(f"{s.name:<{name_w}}  {rss_str:<{rss_w}}  {tags_str}")

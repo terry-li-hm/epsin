@@ -4,31 +4,45 @@ build-backend = "hatchling.build"
 
 [project]
 name = "epsin"
-version = "0.1.0"
-description = "AI newsletter/blog scraper CLI — source-specific extractors with RSS + trafilatura fallback"
+dynamic = ["version"]
+description = "AI newsletter and blog scraper CLI"
+readme = "README.md"
 requires-python = ">=3.12"
-authors = [{name = "Terry Li", email = "terry@terryli.hm"}]
 license = "MIT"
-keywords = ["ai", "newsletter", "scraper", "rss", "cli"]
-classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Environment :: Console",
-]
+authors = [{ name = "Terry Li" }]
 dependencies = [
-    "cyclopts>=4.0",
-    "porin>=0.3",
-    "feedparser",
-    "trafilatura",
-    "httpx",
-    "beautifulsoup4",
-    "pyyaml",
+    "click>=8.1",
+    "feedparser>=6.0",
+    "trafilatura>=1.8",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "beautifulsoup4>=4.12",
 ]
 
 [project.urls]
+Homepage = "https://github.com/terry-li-hm/epsin"
 Repository = "https://github.com/terry-li-hm/epsin"
 
 [project.scripts]
-epsin = "epsin.cli:app"
+epsin = "epsin.cli:cli"
+
+[tool.hatch.version]
+path = "src/epsin/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/epsin"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-httpx>=0.30",
+    "ruff>=0.7",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP", "W"]
+ignore = ["E501"]

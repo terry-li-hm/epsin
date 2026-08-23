@@ -1,3 +1,3 @@
-"""epsin — AI newsletter/blog scraper CLI."""
+"""epsin — AI content scraper CLI."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
